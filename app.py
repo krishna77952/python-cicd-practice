@@ -3,5 +3,4 @@ def greet():
 
 print(greet())
 
-# Intentionally introduce an error
-print(unknown_variable)
+
