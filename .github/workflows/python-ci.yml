@@ -25,3 +25,14 @@ jobs:
 
       - name: Run tests
         run: pytest
+
+      - name: Access demo secret
+        env:
+          DEMO_SECRET: ${{ secrets.DEMO_SECRET }}
+        run: |
+          if [ -n "$DEMO_SECRET" ]; then
+            echo "Secret is available"
+          else
+            echo "Secret is missing"
+            exit 1
+          fi
